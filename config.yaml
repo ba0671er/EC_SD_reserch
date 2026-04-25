@@ -1,0 +1,31 @@
+# SuperDelivery price aggregator config
+
+superdelivery:
+  base_url: "https://www.superdelivery.com"
+  login_path: "/p/do/psr/Login"
+  # Page that lists "卸価格の開示の承認が取れたストア" (approved suppliers).
+  # Adjust this to match the actual page after you log in and inspect the URL.
+  approved_stores_path: "/p/do/psm/MyMakerList"
+  # Per-supplier product list page template. {maker_id} will be substituted.
+  # Adjust to the actual product list URL for each supplier.
+  supplier_products_path: "/p/do/psr/MakerProductList?makerNo={maker_id}"
+  # Pagination query parameter name and start page (1-indexed) used by the site.
+  page_query_param: "pageNo"
+  start_page: 1
+  # Hard cap so a misconfigured selector does not loop forever.
+  max_pages_per_supplier: 50
+
+output:
+  # Columns written to the spreadsheet, in order. Keys must match the dict
+  # returned by the scraper.
+  columns:
+    - supplier_id
+    - supplier_name
+    - product_id
+    - product_name
+    - price
+    - model_number
+    - image_url
+    - shipping_fee
+    - product_url
+    - fetched_at

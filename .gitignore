@@ -1,0 +1,24 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Credentials
+credentials/
+*.json
+!package.json
+!package-lock.json
+
+# Playwright
+playwright-report/
+test-results/
+.playwright/
+
+# Local artifacts
+output/
+*.csv
+*.xlsx
+.DS_Store

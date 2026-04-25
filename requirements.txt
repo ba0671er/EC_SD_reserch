@@ -1,0 +1,7 @@
+playwright==1.48.0
+beautifulsoup4==4.12.3
+gspread==6.1.4
+google-auth==2.35.0
+python-dotenv==1.0.1
+PyYAML==6.0.2
+tenacity==9.0.0
